@@ -1,0 +1,42 @@
+# Project-specific
+.local/
+
+# MacOS
+.DS_Store
+
+# Build
+dist/
+build/
+
+# Packaging
+*.egg-info/
+*.egg
+MANIFEST
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Profiling
+*.profile
+scalene-profile.*
+
+# C extensions
+*.so
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# dotEnv
+.env
+
+# Virtualenv
+.venv
+
+# IDE
+.idea

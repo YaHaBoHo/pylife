@@ -1,0 +1,12 @@
+{
+    "pylint.args": [
+      "--disable=all",
+      "--enable=E,C,W",
+      "--disable=C0330",
+      "--disable=C0114,C0115,C0116"
+    ],
+    "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true
+  }
+}
