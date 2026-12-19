@@ -1,29 +1,54 @@
 import pyglet
+from pylife.world import World
+from pylife.creature import CREATURE_BATCH
 
-window = pyglet.window.Window()
-
-# TODO : Batch vs Group
-batch = pyglet.graphics.Batch()
-
-
-creature_sheet = pyglet.image.load(filename="resources/images/creature_25.png")
-creature_grid = pyglet.image.ImageGrid(creature_sheet, rows=1, columns=3)
+SETTINGS_WINDOW_WIDTH = 1024
+SETTINGS_WINDOW_HEIGHT = 768
 
 
-a = pyglet.sprite.Sprite(img=creature_grid[0], x=700, y=150, z=100, batch=batch)
-b = pyglet.sprite.Sprite(img=creature_grid[1], x=500, y=350, z=100, batch=batch)
+class Visualiser(pyglet.window.Window):
+
+    def __init__(self, width: int, height: int, world: World) -> None:
+        super().__init__(
+            width=width,
+            height=height,
+            resizable=False,
+        )
+        self.world = world
+        #
+        # dsfjglkdfjsglksdfjglk
+        #
+        # TODO : Batch vs Group
+        self.creature_sprites: list[pyglet.sprite.Sprite] = []
+        pyglet.clock.schedule_interval(self.update, 1 / 60)
+
+    def on_draw(self) -> None:
+        self.clear()
+        CREATURE_BATCH.draw()
+
+    def start(self) -> None:
+        pyglet.app.run()
+
+    def update(self, dt: float) -> None:
+        self.world.tick(dt=dt)
 
 
-@window.event
-def on_draw():
-    window.clear()
-    batch.draw()
+def main():
+
+    world = World(
+        width=SETTINGS_WINDOW_WIDTH,
+        height=SETTINGS_WINDOW_HEIGHT,
+    )
+    for _ in range(10):
+        world.spawn_creature()
+
+    visualiser = Visualiser(
+        width=SETTINGS_WINDOW_WIDTH,
+        height=SETTINGS_WINDOW_HEIGHT,
+        world=world,
+    )
+    visualiser.start()
 
 
-def update(dt: float):
-    a.x -= 10 * dt
-
-
-pyglet.clock.schedule_interval(update, 1 / 60)
-
-pyglet.app.run()
+if __name__ == "__main__":
+    main()
