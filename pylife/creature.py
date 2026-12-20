@@ -6,6 +6,8 @@ from pyglet.graphics import Batch
 from pyglet.image import ImageGrid, load as load_image
 from pyglet.math import Vec2
 
+from pylife.utility import clamp
+
 if TYPE_CHECKING:
     from pylife.world import World
 
@@ -46,7 +48,14 @@ class Creature(Sprite):
     def position_vec2(self) -> Vec2:
         return Vec2(self.x, self.y)
 
-    def move_to_destination(self, dt: float):
+    def set_destination(self, x: float, y: float):
+        # TODO : => WORLD
+        self.destination_vec2 = Vec2(
+            clamp(x, 0, self.world.width),
+            clamp(y, 0, self.world.height),
+        )
+
+    def _tick_move(self, dt: float):
         if self.destination_vec2 is None:
             return
         normalized_speed = self.speed * dt
@@ -60,10 +69,10 @@ class Creature(Sprite):
         self.position = (position.x, position.y, self.z)
 
     def tick(self, dt: float):
-        self.move_to_destination(dt)
+        self._tick_move(dt)
         # For now
         if self.destination_vec2 is None:
-            self.destination_vec2 = Vec2(
+            self.set_destination(
                 random.randint(0, self.world.width),
                 random.randint(0, self.world.height),
             )

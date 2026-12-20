@@ -13,6 +13,11 @@ class Visualiser(pyglet.window.Window):
             width=width,
             height=height,
             resizable=False,
+            caption="pylife",
+        )
+        # On macOS this sets the Dock icon (title bars have no icon there).
+        self.set_icon(
+            pyglet.image.load("resources/images/icon_256.png").get_image_data()
         )
         self.world = world
         #
@@ -25,6 +30,18 @@ class Visualiser(pyglet.window.Window):
     def on_draw(self) -> None:
         self.clear()
         CREATURE_BATCH.draw()
+
+    def _fit_viewport(self) -> None:
+        # HiDPI fix: the viewport setter scales by self.scale, so this covers
+        # the full framebuffer (e.g. 2x on Retina) instead of its bottom-left
+        # quarter.
+        self.viewport = (0, 0, *self.get_size())
+
+    def on_resize(self, width: int, height: int) -> None:
+        self._fit_viewport()
+
+    def on_scale(self, scale: float, dpi: int) -> None:
+        self._fit_viewport()
 
     def start(self) -> None:
         pyglet.app.run()
