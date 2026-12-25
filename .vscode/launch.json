@@ -5,7 +5,7 @@
             "name": "Debug: PyLife",
             "type": "debugpy",
             "request": "launch",
-            "module": "dummy.dummy",
+            "module": "pylife.app",
             "env": {"DUMMY": "DUMMY"}
         }
     ]

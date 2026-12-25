@@ -15,8 +15,8 @@ class Visualiser(pyglet.window.Window):
             resizable=False,
             caption="pylife",
         )
-        # On macOS this sets the Dock icon (title bars have no icon there).
         self.set_icon(
+            # TODO : Resources path.
             pyglet.image.load("resources/images/icon_256.png").get_image_data()
         )
         self.world = world
@@ -57,7 +57,7 @@ def main():
         height=SETTINGS_WINDOW_HEIGHT,
     )
     for _ in range(10):
-        world.spawn_creature()
+        world.spawn_creature(world.get_random_location())
 
     visualiser = Visualiser(
         width=SETTINGS_WINDOW_WIDTH,
