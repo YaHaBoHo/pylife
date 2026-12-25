@@ -27,6 +27,14 @@ class World:
         self._creatures.append(new)
         return new
 
+    def creature_at(self, point: Vec2) -> Creature | None:
+        # TODO : entity_at()
+        # Most recently spawned creatures are drawn on top, so check them first.
+        for creature in reversed(self._creatures):
+            if creature.contains(point):
+                return creature
+        return None
+
     def tick(self, dt: float = 1.0) -> None:
         # dt = delta time
         for creature in self.creatures:

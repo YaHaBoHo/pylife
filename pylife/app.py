@@ -1,6 +1,15 @@
 import pyglet
+
+# TODO : Not here
+# HiDPI: window size, projection and mouse events all use logical points
+# (e.g. 1024x768), while pyglet renders to the full framebuffer (2x on Retina).
+# Must be set before any window is created.
+pyglet.options.dpi_scaling = "stretch"
+
+from pyglet.math import Vec2
+from pyglet.window import mouse
 from pylife.world import World
-from pylife.creature import CREATURE_BATCH
+from pylife.creature import Creature, CREATURE_BATCH
 
 SETTINGS_WINDOW_WIDTH = 1024
 SETTINGS_WINDOW_HEIGHT = 768
@@ -25,23 +34,17 @@ class Visualiser(pyglet.window.Window):
         #
         # TODO : Batch vs Group
         self.creature_sprites: list[pyglet.sprite.Sprite] = []
+        self.selected_creature: Creature | None = None
         pyglet.clock.schedule_interval(self.update, 1 / 60)
 
     def on_draw(self) -> None:
         self.clear()
         CREATURE_BATCH.draw()
 
-    def _fit_viewport(self) -> None:
-        # HiDPI fix: the viewport setter scales by self.scale, so this covers
-        # the full framebuffer (e.g. 2x on Retina) instead of its bottom-left
-        # quarter.
-        self.viewport = (0, 0, *self.get_size())
-
-    def on_resize(self, width: int, height: int) -> None:
-        self._fit_viewport()
-
-    def on_scale(self, scale: float, dpi: int) -> None:
-        self._fit_viewport()
+    def on_mouse_press(self, x: int, y: int, button: int, modifiers: int) -> None:
+        if button != mouse.LEFT:
+            return
+        self.selected_creature = self.world.creature_at(Vec2(x, y))
 
     def start(self) -> None:
         pyglet.app.run()

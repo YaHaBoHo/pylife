@@ -48,6 +48,14 @@ class Creature(Sprite):
     def location(self) -> Vec2:
         return Vec2(self.x, self.y)
 
+    @property
+    def radius(self) -> float:
+        return self.width
+
+    def contains(self, point: Vec2) -> bool:
+        # Assumes a 1:1 Sprite
+        return (point - self.location).length() <= self.radius
+
     def set_destination(self, location: Vec2) -> None:
         # TODO : => WORLD
         self.destination = Vec2(
@@ -74,3 +82,10 @@ class Creature(Sprite):
         if self.destination is None:
             self.set_destination(self.world.get_random_location())
             return
+
+
+# TODO : In loader
+# Anchor the images at their center, so that a creature's location is its center.
+for _image in Creature.IMAGES:
+    _image.anchor_x = _image.width // 2
+    _image.anchor_y = _image.height // 2
