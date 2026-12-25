@@ -1,12 +1,6 @@
 import pyglet
-
-# TODO : Not here
-# HiDPI: window size, projection and mouse events all use logical points
-# (e.g. 1024x768), while pyglet renders to the full framebuffer (2x on Retina).
-# Must be set before any window is created.
-pyglet.options.dpi_scaling = "stretch"
-
 from pyglet.math import Vec2
+from pyglet.shapes import Line
 from pyglet.window import mouse
 from pylife.world import World
 from pylife.creature import Creature, CREATURE_BATCH
@@ -39,6 +33,15 @@ class Visualiser(pyglet.window.Window):
 
     def on_draw(self) -> None:
         self.clear()
+        # TODO : To method
+        if selected := self.selected_creature:
+            if selected.destination:
+                Line(
+                    selected.location.x,
+                    selected.location.y,
+                    selected.destination.x,
+                    selected.destination.y,
+                ).draw()
         CREATURE_BATCH.draw()
 
     def on_mouse_press(self, x: int, y: int, button: int, modifiers: int) -> None:
@@ -54,6 +57,10 @@ class Visualiser(pyglet.window.Window):
 
 
 def main():
+    # HiDPI: window size, projection and mouse events all use logical points
+    # (e.g. 1024x768), while pyglet renders to the full framebuffer (2x on Retina).
+    # Must be set before any window is created.
+    pyglet.options.dpi_scaling = "stretch"
 
     world = World(
         width=SETTINGS_WINDOW_WIDTH,
