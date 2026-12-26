@@ -1,12 +1,13 @@
 from __future__ import annotations
+import random
+
 from typing import Self, TYPE_CHECKING
 from pyglet.sprite import Sprite
 from pyglet.graphics import Batch
-from pyglet.image import ImageGrid, load as load_image
 from pyglet.math import Vec2
 
-
 from pylife.utility import clamp
+from pylife.image import ImageLoader
 
 if TYPE_CHECKING:
     from pylife.world import World
@@ -20,17 +21,18 @@ class Creature(Sprite):
     # TODO : hashable
 
     # TODO : Not ideal
-    IMAGES = ImageGrid(
-        load_image(filename="resources/images/creature_25.png"),
+    IMAGES = ImageLoader.shared().load_grid(
+        "sp_creature_25.png",
         rows=1,
         columns=3,
+        center_anchor=True,
     )
 
     def __init__(self, *, world: World, **kwargs):
         super().__init__(**kwargs)
         self.world = world
         # Creature logic
-        self.speed: float = 25.0
+        self.speed: float = 20 + random.random() * 20
         self.destination: Vec2 | None = None
 
     @classmethod
@@ -82,10 +84,3 @@ class Creature(Sprite):
         if self.destination is None:
             self.set_destination(self.world.get_random_location())
             return
-
-
-# TODO : In loader
-# Anchor the images at their center, so that a creature's location is its center.
-for _image in Creature.IMAGES:
-    _image.anchor_x = _image.width // 2
-    _image.anchor_y = _image.height // 2

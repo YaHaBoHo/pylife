@@ -2,11 +2,31 @@ import pyglet
 from pyglet.math import Vec2
 from pyglet.shapes import Line
 from pyglet.window import mouse
+from pyglet.graphics import Batch
+
 from pylife.world import World
+from pylife.image import ImageLoader
 from pylife.creature import Creature, CREATURE_BATCH
 
-SETTINGS_WINDOW_WIDTH = 1024
-SETTINGS_WINDOW_HEIGHT = 768
+CONSTANT_TILE_SIZE = 256
+
+SETTINGS_WORLD_WIDTH = 1024
+SETTINGS_WORLD_HEIGHT = 768
+SETTINGS_WINDOW_WIDTH = SETTINGS_WORLD_WIDTH
+SETTINGS_WINDOW_HEIGHT = SETTINGS_WORLD_HEIGHT
+
+
+# TODO : Not here
+if (
+    SETTINGS_WORLD_WIDTH % CONSTANT_TILE_SIZE
+    or SETTINGS_WORLD_HEIGHT % CONSTANT_TILE_SIZE
+):
+    raise ValueError(
+        f"World width and eight must be a multiple of {CONSTANT_TILE_SIZE}."
+    )
+
+# TODO : Not here
+BACKGROUND_BATCH = Batch()
 
 
 class Visualiser(pyglet.window.Window):
@@ -18,10 +38,7 @@ class Visualiser(pyglet.window.Window):
             resizable=False,
             caption="pylife",
         )
-        self.set_icon(
-            # TODO : Resources path.
-            pyglet.image.load("resources/images/icon_256.png").get_image_data()
-        )
+        self.set_icon(ImageLoader.shared().load("ic_icon_256.png"))
         self.world = world
         #
         # dsfjglkdfjsglksdfjglk
@@ -63,8 +80,8 @@ def main():
     pyglet.options.dpi_scaling = "stretch"
 
     world = World(
-        width=SETTINGS_WINDOW_WIDTH,
-        height=SETTINGS_WINDOW_HEIGHT,
+        width=SETTINGS_WORLD_WIDTH,
+        height=SETTINGS_WORLD_HEIGHT,
     )
     for _ in range(10):
         world.spawn_creature(world.get_random_location())
