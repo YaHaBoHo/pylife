@@ -1,3 +1,6 @@
+import random
+
+# TODO : Namespaced imports or granular?
 import pyglet
 from pyglet.math import Vec2
 from pyglet.shapes import Line
@@ -27,6 +30,23 @@ if (
 
 # TODO : Not here
 BACKGROUND_BATCH = Batch()
+BACKGROUND_IMAGES_CENTER = ImageLoader.shared().load_many(
+    "bg_center_01.png",
+    "bg_center_02.png",
+    "bg_center_03.png",
+    "bg_center_04.png",
+)
+BACKGROUND_SPRITES: list[pyglet.sprite.Sprite] = []
+for _x in range(0, SETTINGS_WORLD_WIDTH, CONSTANT_TILE_SIZE):
+    for _y in range(0, SETTINGS_WORLD_HEIGHT, CONSTANT_TILE_SIZE):
+        _tile = pyglet.sprite.Sprite(
+            img=random.choice(BACKGROUND_IMAGES_CENTER),
+            x=_x,
+            y=_y,
+            z=10,  # Z values as global consts
+            batch=BACKGROUND_BATCH,
+        )
+        BACKGROUND_SPRITES.append(_tile)
 
 
 class Visualiser(pyglet.window.Window):
@@ -50,6 +70,7 @@ class Visualiser(pyglet.window.Window):
 
     def on_draw(self) -> None:
         self.clear()
+        BACKGROUND_BATCH.draw()
         # TODO : To method
         if selected := self.selected_creature:
             if selected.destination:
