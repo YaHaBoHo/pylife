@@ -22,6 +22,9 @@ BACKGROUND_TILES_CENTER: list[str] = [
 ]
 BACKGROUND_COLOR: tuple[int, int, int, int] = (27, 104, 143, 255)
 CREATURE_LAYER: int = 100
+ZOOM_MIN: float = 0.5
+ZOOM_MAX: float = 4.0
+ZOOM_STEP: float = 1.1  # Zoom factor per scroll step
 
 
 # Placeholder for now
