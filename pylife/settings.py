@@ -1,5 +1,5 @@
 # Constants
-WORLD_MARGIN: int = 32
+WORLD_MARGIN: int = 128
 BACKGROUND_LAYER: int = 0
 BACKGROUND_TILES_SIZE: int = 256
 BACKGROUND_TILES_EDGE: list[str] = [
@@ -37,7 +37,7 @@ if (
     Settings.world_width < BACKGROUND_TILES_SIZE * 3
     or Settings.world_height < BACKGROUND_TILES_SIZE * 3
 ):
-    raise ValueError(f"World width/height must be at least {BACKGROUND_TILES_SIZE*2}.")
+    raise ValueError(f"World width/height must be at least {BACKGROUND_TILES_SIZE * 3}.")
 
 if (
     Settings.world_width % BACKGROUND_TILES_SIZE
