@@ -1,16 +1,44 @@
 import random
+
 from pyglet.math import Vec2
+from pyglet.graphics import Batch
+from pyglet.sprite import Sprite
+
 from pylife.creature import Creature
+from pylife.image import ImageLoader
+from pylife.settings import (
+    BACKGROUND_LAYER,
+    BACKGROUND_TILES_SIZE,
+    BACKGROUND_TILES_CENTER,
+    WORLD_MARGIN,
+)
+
+BATCH_WORLD_BACKGROUND = Batch()
+
+
+def get_background(width: int, height: int):
+    tiles_center = ImageLoader.shared().load_many(*BACKGROUND_TILES_CENTER)
+    background: list[Sprite] = []
+    for _x in range(0, width, BACKGROUND_TILES_SIZE):
+        for _y in range(0, height, BACKGROUND_TILES_SIZE):
+            _tile = Sprite(
+                img=random.choice(tiles_center),
+                x=_x,
+                y=_y,
+                z=BACKGROUND_LAYER,
+                batch=BATCH_WORLD_BACKGROUND,
+            )
+            background.append(_tile)
+    return background
 
 
 class World:
-
-    SPAWN_MARGIN: int = 32
 
     def __init__(self, width: int, height: int) -> None:
         self.width = width
         self.height = height
         self._creatures: list[Creature] = []  # TODO : Set or dict?
+        self._background = get_background(width, height)
 
     @property
     def creatures(self) -> list[Creature]:  # TODO : generator makes sense?
@@ -18,8 +46,8 @@ class World:
 
     def get_random_location(self) -> Vec2:
         return Vec2(
-            random.randint(self.SPAWN_MARGIN, self.width - self.SPAWN_MARGIN),
-            random.randint(self.SPAWN_MARGIN, self.height - self.SPAWN_MARGIN),
+            random.randint(WORLD_MARGIN, self.width - WORLD_MARGIN),
+            random.randint(WORLD_MARGIN, self.height - WORLD_MARGIN),
         )
 
     def spawn_creature(self, location: Vec2) -> Creature:

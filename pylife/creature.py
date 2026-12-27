@@ -6,14 +6,16 @@ from pyglet.sprite import Sprite
 from pyglet.graphics import Batch
 from pyglet.math import Vec2
 
+
 from pylife.utility import clamp
 from pylife.image import ImageLoader
+from pylife.settings import CREATURE_LAYER
 
 if TYPE_CHECKING:
     from pylife.world import World
 
 
-CREATURE_BATCH = Batch()
+BATCH_CREATURE = Batch()
 
 
 class Creature(Sprite):
@@ -42,8 +44,8 @@ class Creature(Sprite):
             img=cls.IMAGES[0],
             x=location.x,
             y=location.y,
-            z=100,
-            batch=CREATURE_BATCH,
+            z=CREATURE_LAYER,
+            batch=BATCH_CREATURE,
         )
 
     @property

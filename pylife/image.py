@@ -3,6 +3,8 @@ from typing import Self
 
 from pyglet.image import ImageData, ImageGrid, load
 
+from pylife.settings import settings
+
 
 def center_image_anchor(image: ImageData) -> ImageData:
     """
@@ -25,7 +27,7 @@ class ImageLoader:
         # TODO : path from settings
         # TODO : make thread safe?
         if cls._shared is None:
-            cls._shared = cls("resources/images")
+            cls._shared = cls(settings.path_images)
         return cls._shared
 
     def get_path(self, name: str) -> str:
