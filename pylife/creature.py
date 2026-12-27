@@ -1,5 +1,4 @@
 from __future__ import annotations
-import random
 
 from typing import Self, TYPE_CHECKING
 from pyglet.sprite import Sprite
@@ -20,7 +19,7 @@ BATCH_CREATURE = Batch()
 
 class Creature(Sprite):
 
-    # TODO : hashable
+    # TODO : hashable?
 
     # TODO : Not ideal
     IMAGES = ImageLoader.shared().load_grid(
@@ -32,16 +31,16 @@ class Creature(Sprite):
 
     def __init__(self, *, world: World, **kwargs):
         super().__init__(**kwargs)
-        self.world = world
+        self.world = world  # TODO : ugh cyclic
         # Creature logic
-        self.speed: float = 20 + random.random() * 20
+        self.speed: float = 20.0
         self.destination: Vec2 | None = None
 
     @classmethod
     def spawn(cls, world: World, location: Vec2) -> Self:
         return cls(
             world=world,
-            img=cls.IMAGES[0],
+            img=cls.IMAGES[1],
             x=location.x,
             y=location.y,
             z=CREATURE_LAYER,

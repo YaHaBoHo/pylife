@@ -29,6 +29,7 @@ ZOOM_STEP: float = 1.1  # Zoom factor per scroll step
 
 # Placeholder for now
 class Settings:
+    creatures: int = 100
     path_images: str = "resources/images"
     world_width: int = 1024 * 4
     world_height: int = 768 * 4

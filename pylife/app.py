@@ -5,8 +5,8 @@ from pyglet.math import Vec2
 from pyglet.shapes import Line
 from pyglet.window import mouse
 
-
 from pylife.camera import Camera
+from pylife.hud import Hud
 from pylife.image import ImageLoader
 from pylife.creature import Creature, BATCH_CREATURE
 from pylife.world import World, BATCH_WORLD_BACKGROUND
@@ -31,6 +31,7 @@ class Visualiser(pyglet.window.Window):
         # TODO : Batch vs Group ?
         self.creature_sprites: list[pyglet.sprite.Sprite] = []
         self.selected_creature: Creature | None = None
+        self.hud = Hud(window=self, world=world)
         pyglet.clock.schedule_interval(self.update, 1 / 60)
         # Fills whatever the world does not cover
         glClearColor(*(channel / 255 for channel in BACKGROUND_COLOR))
@@ -49,6 +50,7 @@ class Visualiser(pyglet.window.Window):
                     selected.destination.y,
                 ).draw()
         BATCH_CREATURE.draw()
+        self.hud.draw()
 
     def on_mouse_press(self, x: int, y: int, button: int, modifiers: int) -> None:
         if button != mouse.LEFT:
@@ -95,7 +97,7 @@ def main():
         width=settings.world_width,
         height=settings.world_height,
     )
-    for _ in range(10):
+    for _ in range(settings.creatures):
         world.spawn_creature(world.get_random_location())
 
     visualiser = Visualiser(
