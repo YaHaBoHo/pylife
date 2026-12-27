@@ -18,7 +18,7 @@ from pylife.settings import (
 BATCH_WORLD_BACKGROUND = Batch()
 
 
-def get_background(width: int, height: int):
+def get_background(width: int, height: int) -> list[Sprite]:
     # Load tiles
     tiles_corner = ImageLoader.shared().load_many(
         *BACKGROUND_TILES_CORNER,
@@ -32,13 +32,24 @@ def get_background(width: int, height: int):
         *BACKGROUND_TILES_CENTER,
         center_anchor=True,
     )
-    # ...
+    # Tiles are drawn for the left edge / top-left corner, and rotated clockwise.
+    # Origin is bottom-left: y = 0 is the bottom row.
     offset = BACKGROUND_TILES_SIZE // 2
     width_tiles = width // BACKGROUND_TILES_SIZE
     height_tiles = height // BACKGROUND_TILES_SIZE
     background: list[Sprite] = []
-    # Top row
-    for xt in range(width_tiles):
+    # Bottom-left corner
+    tile = Sprite(
+        img=random.choice(tiles_corner),
+        x=offset,
+        y=offset,
+        z=BACKGROUND_LAYER,
+        batch=BATCH_WORLD_BACKGROUND,
+    )
+    tile.rotation = 270
+    background.append(tile)
+    # Bottom edge
+    for xt in range(1, width_tiles - 1):
         tile = Sprite(
             img=random.choice(tiles_edge),
             x=xt * BACKGROUND_TILES_SIZE + offset,
@@ -48,6 +59,16 @@ def get_background(width: int, height: int):
         )
         tile.rotation = 270
         background.append(tile)
+    # Bottom-right corner
+    tile = Sprite(
+        img=random.choice(tiles_corner),
+        x=(width_tiles - 1) * BACKGROUND_TILES_SIZE + offset,
+        y=offset,
+        z=BACKGROUND_LAYER,
+        batch=BATCH_WORLD_BACKGROUND,
+    )
+    tile.rotation = 180
+    background.append(tile)
     # Inner rows
     for yt in range(1, height_tiles - 1):
         # Left edge
@@ -80,8 +101,18 @@ def get_background(width: int, height: int):
         )
         tile.rotation = 180
         background.append(tile)
-    # Bottom row
-    for xt in range(width_tiles):
+    # Top-left corner
+    tile = Sprite(
+        img=random.choice(tiles_corner),
+        x=offset,
+        y=(height_tiles - 1) * BACKGROUND_TILES_SIZE + offset,
+        z=BACKGROUND_LAYER,
+        batch=BATCH_WORLD_BACKGROUND,
+    )
+    tile.rotation = 0
+    background.append(tile)
+    # Top edge
+    for xt in range(1, width_tiles - 1):
         tile = Sprite(
             img=random.choice(tiles_edge),
             x=xt * BACKGROUND_TILES_SIZE + offset,
@@ -91,6 +122,16 @@ def get_background(width: int, height: int):
         )
         tile.rotation = 90
         background.append(tile)
+    # Top-right corner
+    tile = Sprite(
+        img=random.choice(tiles_corner),
+        x=(width_tiles - 1) * BACKGROUND_TILES_SIZE + offset,
+        y=(height_tiles - 1) * BACKGROUND_TILES_SIZE + offset,
+        z=BACKGROUND_LAYER,
+        batch=BATCH_WORLD_BACKGROUND,
+    )
+    tile.rotation = 90
+    background.append(tile)
     return background
 
 
