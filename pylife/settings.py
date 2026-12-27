@@ -2,6 +2,18 @@
 WORLD_MARGIN: int = 32
 BACKGROUND_LAYER: int = 0
 BACKGROUND_TILES_SIZE: int = 256
+BACKGROUND_TILES_EDGE: list[str] = [
+    "bg_edge_01.png",
+    "bg_edge_02.png",
+    "bg_edge_03.png",
+    "bg_edge_04.png",
+]
+BACKGROUND_TILES_CORNER: list[str] = [
+    "bg_corner_01.png",
+    "bg_corner_02.png",
+    "bg_corner_03.png",
+    "bg_corner_04.png",
+]
 BACKGROUND_TILES_CENTER: list[str] = [
     "bg_center_01.png",
     "bg_center_02.png",
@@ -22,8 +34,14 @@ class Settings:
 
 # Validators
 if (
-    Settings.window_width % BACKGROUND_TILES_SIZE
-    or Settings.window_height % BACKGROUND_TILES_SIZE
+    Settings.world_width < BACKGROUND_TILES_SIZE * 3
+    or Settings.world_height < BACKGROUND_TILES_SIZE * 3
+):
+    raise ValueError(f"World width/height must be at least {BACKGROUND_TILES_SIZE*2}.")
+
+if (
+    Settings.world_width % BACKGROUND_TILES_SIZE
+    or Settings.world_height % BACKGROUND_TILES_SIZE
 ):
     raise ValueError(f"World width/height must be multiple of {BACKGROUND_TILES_SIZE}.")
 
