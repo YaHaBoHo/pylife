@@ -1,7 +1,7 @@
 # TODO : Namespaced imports or granular?
 import pyglet
 from pyglet.gl import glClearColor
-from pyglet.math import Vec2
+from pyglet.math import Mat4, Vec2
 from pyglet.shapes import Line
 from pyglet.window import mouse
 
@@ -31,7 +31,7 @@ class Visualiser(pyglet.window.Window):
         # TODO : Batch vs Group ?
         self.creature_sprites: list[pyglet.sprite.Sprite] = []
         self.selected_creature: Creature | None = None
-        self.hud = Hud(window=self, world=world)
+        self.hud = Hud(height=height, world=world)
         pyglet.clock.schedule_interval(self.update, 1 / 60)
         # Fills whatever the world does not cover
         glClearColor(*(channel / 255 for channel in BACKGROUND_COLOR))
@@ -50,6 +50,8 @@ class Visualiser(pyglet.window.Window):
                     selected.destination.y,
                 ).draw()
         BATCH_CREATURE.draw()
+        # Screen space: drop the camera transform
+        self.view = Mat4()
         self.hud.draw()
 
     def on_mouse_press(self, x: int, y: int, button: int, modifiers: int) -> None:
