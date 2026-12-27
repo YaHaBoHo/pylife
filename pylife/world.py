@@ -14,6 +14,7 @@ from pylife.settings import (
     BACKGROUND_TILES_CENTER,
     WORLD_MARGIN,
 )
+from pylife.utility import clamp
 
 BATCH_WORLD_BACKGROUND = Batch()
 
@@ -89,6 +90,15 @@ class World:
         return Vec2(
             random.randint(WORLD_MARGIN, self.width - WORLD_MARGIN),
             random.randint(WORLD_MARGIN, self.height - WORLD_MARGIN),
+        )
+
+    def clamp_location(self, location: Vec2) -> Vec2:
+        """
+        Closest location inside the world.
+        """
+        return Vec2(
+            clamp(location.x, 0, self.width),
+            clamp(location.y, 0, self.height),
         )
 
     def spawn_creature(self, location: Vec2) -> Creature:

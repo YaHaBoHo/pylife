@@ -6,7 +6,6 @@ from pyglet.graphics import Batch
 from pyglet.math import Vec2
 
 
-from pylife.utility import clamp
 from pylife.image import ImageLoader
 from pylife.settings import CREATURE_LAYER
 
@@ -60,11 +59,7 @@ class Creature(Sprite):
         return (point - self.location).length() <= self.radius
 
     def set_destination(self, location: Vec2) -> None:
-        # TODO : => WORLD
-        self.destination = Vec2(
-            clamp(location.x, 0, self.world.width),
-            clamp(location.y, 0, self.world.height),
-        )
+        self.destination = self.world.clamp_location(location)
 
     def _tick_move(self, dt: float) -> None:
         if self.destination is None:
