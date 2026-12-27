@@ -30,7 +30,7 @@ class Creature(Sprite):
 
     def __init__(self, *, world: World, **kwargs):
         super().__init__(**kwargs)
-        self.world = world  # TODO : ugh cyclic
+        self.world = world
         # Creature logic
         self.speed: float = 20.0
         self.destination: Vec2 | None = None
@@ -52,7 +52,7 @@ class Creature(Sprite):
 
     @property
     def radius(self) -> float:
-        return self.width
+        return self.width / 2
 
     def contains(self, point: Vec2) -> bool:
         # Assumes a 1:1 Sprite
