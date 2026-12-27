@@ -20,6 +20,7 @@ BACKGROUND_TILES_CENTER: list[str] = [
     "bg_center_03.png",
     "bg_center_04.png",
 ]
+BACKGROUND_COLOR: tuple[int, int, int, int] = (27, 104, 143, 255)
 CREATURE_LAYER: int = 100
 
 
@@ -37,7 +38,9 @@ if (
     Settings.world_width < BACKGROUND_TILES_SIZE * 3
     or Settings.world_height < BACKGROUND_TILES_SIZE * 3
 ):
-    raise ValueError(f"World width/height must be at least {BACKGROUND_TILES_SIZE * 3}.")
+    raise ValueError(
+        f"World width/height must be at least {BACKGROUND_TILES_SIZE * 3}."
+    )
 
 if (
     Settings.world_width % BACKGROUND_TILES_SIZE

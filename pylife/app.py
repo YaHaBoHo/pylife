@@ -1,14 +1,16 @@
 # TODO : Namespaced imports or granular?
 import pyglet
+from pyglet.gl import glClearColor
 from pyglet.math import Vec2
 from pyglet.shapes import Line
 from pyglet.window import mouse
 
 
+from pylife.camera import Camera
 from pylife.image import ImageLoader
 from pylife.creature import Creature, BATCH_CREATURE
 from pylife.world import World, BATCH_WORLD_BACKGROUND
-from pylife.settings import settings
+from pylife.settings import BACKGROUND_COLOR, settings
 
 
 class Visualiser(pyglet.window.Window):
@@ -21,7 +23,10 @@ class Visualiser(pyglet.window.Window):
             caption="pylife",
         )
         self.set_icon(ImageLoader.shared().load("ic_icon_256.png"))
+        # Fills whatever the world does not cover
+        glClearColor(*(channel / 255 for channel in BACKGROUND_COLOR))
         self.world = world
+        self.camera = Camera()
         # TODO : Batch vs Group ?
         self.creature_sprites: list[pyglet.sprite.Sprite] = []
         self.selected_creature: Creature | None = None
@@ -29,6 +34,7 @@ class Visualiser(pyglet.window.Window):
 
     def on_draw(self) -> None:
         self.clear()
+        self.view = self.camera.view
         BATCH_WORLD_BACKGROUND.draw()
         # TODO : To method
         if selected := self.selected_creature:
@@ -44,7 +50,9 @@ class Visualiser(pyglet.window.Window):
     def on_mouse_press(self, x: int, y: int, button: int, modifiers: int) -> None:
         if button != mouse.LEFT:
             return
-        self.selected_creature = self.world.creature_at(Vec2(x, y))
+        self.selected_creature = self.world.creature_at(
+            self.camera.to_world(Vec2(x, y))
+        )
 
     def start(self) -> None:
         pyglet.app.run()

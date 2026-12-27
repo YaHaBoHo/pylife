@@ -59,6 +59,8 @@ def get_background(width: int, height: int) -> list[Sprite]:
                 get_tile_side(column, columns),
                 get_tile_side(row, rows),
             ]
+            # TODO : Faint lines between tiles when scaled (Retina, zoom).
+            #        Texture filtering? Try GL_NEAREST, or padding around tiles.
             sprite = Sprite(
                 img=random.choice(images),
                 x=column * BACKGROUND_TILES_SIZE + offset,
