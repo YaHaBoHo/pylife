@@ -22,7 +22,7 @@ BACKGROUND_TILES_CENTER: list[str] = [
 ]
 BACKGROUND_COLOR: tuple[int, int, int, int] = (27, 104, 143, 255)
 CREATURE_LAYER: int = 100
-ZOOM_MIN: float = 0.5
+ZOOM_MIN: float = 0.25
 ZOOM_MAX: float = 4.0
 ZOOM_STEP: float = 1.1  # Zoom factor per scroll step
 
@@ -30,10 +30,10 @@ ZOOM_STEP: float = 1.1  # Zoom factor per scroll step
 # Placeholder for now
 class Settings:
     path_images: str = "resources/images"
-    world_width: int = 1024
-    world_height: int = 768
-    window_width: int = world_width
-    window_height: int = world_height
+    world_width: int = 1024 * 4
+    world_height: int = 768 * 4
+    window_width: int = 1024
+    window_height: int = 768
 
 
 # Validators
