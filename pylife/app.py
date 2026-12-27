@@ -24,7 +24,10 @@ class Visualiser(pyglet.window.Window):
         )
         self.set_icon(ImageLoader.shared().load("ic_icon_256.png"))
         self.world = world
-        self.camera = Camera()
+        self.camera = Camera(
+            window_size=Vec2(width, height),
+            world_size=Vec2(world.width, world.height),
+        )
         # TODO : Batch vs Group ?
         self.creature_sprites: list[pyglet.sprite.Sprite] = []
         self.selected_creature: Creature | None = None
@@ -53,6 +56,18 @@ class Visualiser(pyglet.window.Window):
         self.selected_creature = self.world.creature_at(
             self.camera.to_world(Vec2(x, y))
         )
+
+    def on_mouse_drag(
+        self,
+        x: int,
+        y: int,
+        dx: int,
+        dy: int,
+        buttons: int,
+        modifiers: int,
+    ) -> None:
+        if buttons & mouse.RIGHT:
+            self.camera.pan(Vec2(dx, dy))
 
     def on_mouse_scroll(
         self,
