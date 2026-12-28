@@ -173,7 +173,7 @@ class World:
         :param point: Point in world coordinates.
         :return: The creature, or None if there is none.
         """
-        # TODO 8 : entity_at()
+        # TODO : entity_at()
         # Most recently spawned creatures are drawn on top, so check them first.
         for creature in reversed(self._creatures):
             if creature.contains(point):
