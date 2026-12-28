@@ -1,0 +1,7 @@
+{
+    "creatures": 100,
+    "world_width": 4096,
+    "world_height": 3072,
+    "window_width": 1024,
+    "window_height": 768
+}

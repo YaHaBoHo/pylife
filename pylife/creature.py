@@ -36,13 +36,13 @@ class Creature(Sprite):
         self.destination: Vec2 | None = None
 
     @classmethod
+    @cache
     def get_images(cls) -> list[ImageData]:
         """
         Images of the creature. Loaded on first use, then shared by all creatures.
 
         :return: The images, in the order of the sprite sheet.
         """
-        print("CALLED!")
         return ImageLoader.shared().load_grid(
             "sp_creature_25.png",
             rows=1,

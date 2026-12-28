@@ -1,4 +1,13 @@
+import os
+from pathlib import Path
+from typing import Annotated, Self
+
+from pydantic import BaseModel, ConfigDict, DirectoryPath, Field, PositiveInt
+
 # Constants
+PROJECT_DIR: Path = Path(__file__).parent.parent
+SETTINGS_PATH_DEFAULT: Path = PROJECT_DIR / "settings.json"
+SETTINGS_PATH = os.environ.get("PYLIFE_SETTINGS_PATH", SETTINGS_PATH_DEFAULT)
 WORLD_MARGIN: int = 128
 BACKGROUND_LAYER: int = 0
 BACKGROUND_TILES_SIZE: int = 256
@@ -33,34 +42,42 @@ PANEL_LINE_HEIGHT: int = 20
 PANEL_FONT_SIZE: int = 12
 
 
-# TODO 6 : Load from a JSON file, validated with pydantic
-class Settings:
+# At least one tile per side, and one in between
+WorldSize = Annotated[
+    int,
+    Field(
+        ge=BACKGROUND_TILES_SIZE * 3,
+        multiple_of=BACKGROUND_TILES_SIZE,
+    ),
+]
+
+
+class Settings(BaseModel):
     """
     Values that can be adjusted to change the simulation and its window.
     """
 
-    creatures: int = 100
-    path_images: str = "resources/images"
-    world_width: int = 1024 * 4
-    world_height: int = 768 * 4
-    window_width: int = 1024
-    window_height: int = 768
+    # Unknown names are refused, to catch typos
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    creatures: int = Field(default=100, ge=0)
+    path_images: DirectoryPath = PROJECT_DIR / "resources" / "images"
+    world_width: WorldSize = 1024 * 4
+    world_height: WorldSize = 768 * 4
+    window_width: PositiveInt = 1024
+    window_height: PositiveInt = 768
+
+    @classmethod
+    def from_file(cls, path: str | Path) -> Self:
+        """
+        Loads settings from a JSON file. Those not in the file keep their default.
+
+        :param path: Path of the file.
+        :return: The settings.
+        :raises FileNotFoundError: If there is no such file.
+        :raises pydantic.ValidationError: If the content of the file is not valid.
+        """
+        return cls.model_validate_json(Path(path).read_text(encoding="utf-8"))
 
 
-# Validators
-if (
-    Settings.world_width < BACKGROUND_TILES_SIZE * 3
-    or Settings.world_height < BACKGROUND_TILES_SIZE * 3
-):
-    raise ValueError(
-        f"World width/height must be at least {BACKGROUND_TILES_SIZE * 3}."
-    )
-
-if (
-    Settings.world_width % BACKGROUND_TILES_SIZE
-    or Settings.world_height % BACKGROUND_TILES_SIZE
-):
-    raise ValueError(f"World width/height must be multiple of {BACKGROUND_TILES_SIZE}.")
-
-
-settings = Settings()
+settings = Settings.from_file(SETTINGS_PATH)

@@ -63,7 +63,7 @@ class ImageLoader:
         :return: Always the same loader.
         """
         if cls._shared is None:
-            cls._shared = cls(settings.path_images)
+            cls._shared = cls(str(settings.path_images))
         return cls._shared
 
     def get_path(self, name: str) -> str:
