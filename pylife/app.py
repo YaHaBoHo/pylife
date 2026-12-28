@@ -33,7 +33,6 @@ class Visualiser(pyglet.window.Window):
             window_size=Vec2(width, height),
             world_size=Vec2(world.width, world.height),
         )
-        self.creature_sprites: list[pyglet.sprite.Sprite] = []
         self.selected_creature: Creature | None = None
         # The camera stays on the selected creature, until dragged away
         self.camera_follows: bool = False

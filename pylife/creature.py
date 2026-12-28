@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+from functools import cache
 from typing import Self, TYPE_CHECKING
 from pyglet.sprite import Sprite
 from pyglet.graphics import Batch
+from pyglet.image import ImageData
 from pyglet.math import Vec2
 
 
@@ -25,14 +27,6 @@ class Creature(Sprite):
     :param kwargs: Passed to the pyglet sprite.
     """
 
-    # TODO 3 : Not ideal
-    IMAGES = ImageLoader.shared().load_grid(
-        "sp_creature_25.png",
-        rows=1,
-        columns=3,
-        center_anchor=True,
-    )
-
     def __init__(self, *, creature_id: int, world: World, **kwargs):
         super().__init__(**kwargs)
         self.id = creature_id
@@ -40,6 +34,21 @@ class Creature(Sprite):
         # Creature logic
         self.speed: float = 20.0
         self.destination: Vec2 | None = None
+
+    @classmethod
+    def get_images(cls) -> list[ImageData]:
+        """
+        Images of the creature. Loaded on first use, then shared by all creatures.
+
+        :return: The images, in the order of the sprite sheet.
+        """
+        print("CALLED!")
+        return ImageLoader.shared().load_grid(
+            "sp_creature_25.png",
+            rows=1,
+            columns=3,
+            center_anchor=True,
+        )
 
     @classmethod
     def spawn(cls, creature_id: int, world: World, location: Vec2) -> Self:
@@ -55,7 +64,7 @@ class Creature(Sprite):
         return cls(
             creature_id=creature_id,
             world=world,
-            img=cls.IMAGES[1],
+            img=cls.get_images()[1],
             x=location.x,
             y=location.y,
             z=CREATURE_LAYER,
