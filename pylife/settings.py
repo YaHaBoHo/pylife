@@ -25,10 +25,20 @@ CREATURE_LAYER: int = 100
 ZOOM_MIN: float = 0.25
 ZOOM_MAX: float = 4.0
 ZOOM_STEP: float = 1.1  # Zoom factor per scroll step
+PANEL_COLOR: tuple[int, int, int, int] = (0, 0, 0, 140)
+PANEL_WIDTH: int = 220
+PANEL_MARGIN: int = 8  # Between the panel and the window
+PANEL_PADDING: int = 10  # Between the panel and its text
+PANEL_LINE_HEIGHT: int = 20
+PANEL_FONT_SIZE: int = 12
 
 
-# Placeholder for now
+# TODO 6 : Load from a JSON file, validated with pydantic
 class Settings:
+    """
+    Values that can be adjusted to change the simulation and its window.
+    """
+
     creatures: int = 100
     path_images: str = "resources/images"
     world_width: int = 1024 * 4

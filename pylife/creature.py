@@ -17,10 +17,15 @@ BATCH_CREATURE = Batch()
 
 
 class Creature(Sprite):
+    """
+    Inhabitant of the world, drawn as a sprite.
 
-    # TODO : hashable?
+    :param creature_id: Number identifying the creature in its world.
+    :param world: World the creature lives in.
+    :param kwargs: Passed to the pyglet sprite.
+    """
 
-    # TODO : Not ideal
+    # TODO 3 : Not ideal
     IMAGES = ImageLoader.shared().load_grid(
         "sp_creature_25.png",
         rows=1,
@@ -28,16 +33,27 @@ class Creature(Sprite):
         center_anchor=True,
     )
 
-    def __init__(self, *, world: World, **kwargs):
+    def __init__(self, *, creature_id: int, world: World, **kwargs):
         super().__init__(**kwargs)
+        self.id = creature_id
         self.world = world
         # Creature logic
         self.speed: float = 20.0
         self.destination: Vec2 | None = None
 
     @classmethod
-    def spawn(cls, world: World, location: Vec2) -> Self:
+    def spawn(cls, creature_id: int, world: World, location: Vec2) -> Self:
+        """
+        Creates a creature with the default image, ready to be drawn.
+        Use World.spawn_creature() to also add it to the world.
+
+        :param creature_id: Number identifying the creature in its world.
+        :param world: World the creature lives in.
+        :param location: Where to put the creature, in world coordinates.
+        :return: The new creature.
+        """
         return cls(
+            creature_id=creature_id,
             world=world,
             img=cls.IMAGES[1],
             x=location.x,
@@ -48,20 +64,47 @@ class Creature(Sprite):
 
     @property
     def location(self) -> Vec2:
+        """
+        Center of the creature.
+
+        :return: Location in world coordinates.
+        """
         return Vec2(self.x, self.y)
 
     @property
     def radius(self) -> float:
+        """
+        Radius of the creature, seen as a circle.
+
+        :return: Radius in world units.
+        """
         return self.width / 2
 
     def contains(self, point: Vec2) -> bool:
+        """
+        Tells whether a point is inside the creature, seen as a circle.
+
+        :param point: Point in world coordinates.
+        :return: True if the point is inside, or on the border.
+        """
         # Assumes a 1:1 Sprite
         return (point - self.location).length() <= self.radius
 
     def set_destination(self, location: Vec2) -> None:
+        """
+        Makes the creature walk to a location.
+
+        :param location: Where to go, in world coordinates. Brought back inside the
+            world if needed.
+        """
         self.destination = self.world.clamp_location(location)
 
     def _tick_move(self, dt: float) -> None:
+        """
+        Moves towards the destination, and clears it once reached.
+
+        :param dt: Time to simulate, in seconds.
+        """
         if self.destination is None:
             return
         normalized_speed = self.speed * dt
@@ -75,8 +118,13 @@ class Creature(Sprite):
         self.position = (new_location.x, new_location.y, self.z)
 
     def tick(self, dt: float):
+        """
+        Advances the creature by one step.
+
+        :param dt: Time to simulate, in seconds.
+        """
         self._tick_move(dt)
-        # For now
+        # TODO 4 : Replace random wandering with actual behaviour
         if self.destination is None:
             self.set_destination(self.world.get_random_location())
             return
